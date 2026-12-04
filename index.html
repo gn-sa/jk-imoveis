@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JK Imóveis e Assessoria | Venda, Locação, Administração e Regularização</title>
+  <meta name="description" content="JK Imóveis e Assessoria — Vende, aluga e administra imóveis. Financiamento, análise de documentação, usucapião e inventário com relacionamento online e presencial." />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #0D1114;
+      --obsidian-soft: #161C21;
+      --gold: #D9A73E;
+      --gold-dark: #A67B1F;
+      --ivory: #F9F8F5;
+      --ivory-alt: #EFECE4;
+      --white: #FFFFFF;
+      --ink: #14181B;
+      --ink-muted: #565D64;
+      --wa: #1B7A43;
+      --wa-hover: #145E33;
+      --border: rgba(13, 17, 20, 0.11);
+      --border-strong: rgba(13, 17, 20, 0.22);
+      --radius: 8px;
+      --shadow-sm: 0 4px 16px rgba(13, 17, 20, 0.06);
+      --shadow-lg: 0 22px 48px rgba(8, 10, 12, 0.28);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --container: 1200px;
+      --transition: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--ivory);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    p, a, h1, h2, h3, h4, li, small, span, strong {
+      overflow-wrap: anywhere;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+      min-width: 0;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--obsidian);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--obsidian);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover { background-color: #E3B654; transform: translateY(-1px); }
+
+    .btn-wa {
+      background-color: var(--wa);
+      color: var(--white);
+      border: 1px solid var(--wa);
+    }
+
+    .btn-wa:hover { background-color: var(--wa-hover); transform: translateY(-1px); }
+
+    .btn-obsidian {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      border: 1px solid var(--obsidian);
+    }
+
+    .btn-obsidian:hover { background-color: var(--obsidian-soft); transform: translateY(-1px); }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--ivory);
+      border: 1px solid rgba(249, 248, 245, 0.32);
+    }
+
+    .btn-outline-light:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(13, 17, 20, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(217, 167, 62, 0.28);
+      color: var(--ivory);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links, .nav-actions { display: none; }
+
+    .mobile-toggle {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(249, 248, 245, 0.25);
+      border-radius: var(--radius);
+      color: var(--ivory);
+      flex-shrink: 0;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: 24px 18px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 16px;
+    }
+
+    .mobile-drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 28px 0;
+    }
+
+    .mobile-drawer-links a {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 25%, rgba(217, 167, 62, 0.14), transparent 48%),
+                  linear-gradient(135deg, #090C0E 0%, var(--obsidian) 60%, var(--obsidian-soft) 100%);
+      color: var(--ivory);
+      padding: 36px 0 48px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-grid > *, .triage-grid > *, .faq-layout > * { min-width: 0; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(217, 167, 62, 0.14);
+      border: 1px solid rgba(217, 167, 62, 0.42);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 600;
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(249, 248, 245, 0.84);
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta .btn { width: 100%; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+
+    .metric-item span {
+      font-size: 0.82rem;
+      color: rgba(249, 248, 245, 0.74);
+    }
+
+    .hero-brand-card {
+      background-color: var(--obsidian);
+      border: 1px solid rgba(217, 167, 62, 0.45);
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-brand-card img {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+    }
+
+    .hero-brand-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .hero-brand-card p {
+      font-size: 0.9rem;
+      color: rgba(249, 248, 245, 0.78);
+    }
+
+    /* Sections */
+    .section { padding: 52px 0; }
+
+    .section-alt {
+      background-color: var(--ivory-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 52ch;
+    }
+
+    /* Services / Assessoria Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(13, 17, 20, 0.09);
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      color: var(--obsidian);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .service-card p { font-size: 0.91rem; color: var(--ink-muted); }
+
+    .service-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--wa);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Filter Pills & Properties */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      transition: all var(--transition);
+    }
+
+    .filter-btn.active {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      border-color: var(--obsidian);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .prop-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prop-card.hidden { display: none; }
+
+    .prop-cover {
+      position: relative;
+      height: 164px;
+      background: linear-gradient(135deg, var(--obsidian) 0%, #27313B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prop-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--gold);
+      color: var(--obsidian);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .prop-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .prop-price {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .prop-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+
+    .prop-loc { font-size: 0.85rem; color: var(--ink-muted); }
+
+    .prop-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .prop-cta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--wa);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Triage */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .info-cards {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .info-card small {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .info-card p, .info-card a {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .triage-widget {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .triage-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .triage-step-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    .triage-dots { display: flex; gap: 6px; }
+
+    .triage-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--ivory-alt);
+    }
+
+    .triage-dot.active { background-color: var(--gold); }
+
+    .triage-panel { display: none; }
+    .triage-panel.active { display: block; }
+
+    .triage-q {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--obsidian);
+      margin-bottom: 14px;
+      line-height: 1.18;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background-color: var(--ivory);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all var(--transition);
+    }
+
+    .option-btn.selected {
+      background-color: var(--obsidian);
+      color: var(--gold);
+      border-color: var(--obsidian);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--obsidian);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+      background-color: var(--ivory);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      background-color: var(--white);
+    }
+
+    .triage-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 12px;
+    }
+
+    /* FAQ */
+    .faq-layout { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    .faq-list { border-top: 1px solid var(--border-strong); }
+    .faq-item { border-bottom: 1px solid var(--border-strong); }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      display: none;
+      padding-bottom: 18px;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Footer */
+    .footer {
+      background-color: var(--obsidian);
+      color: rgba(249, 248, 245, 0.8);
+      padding: 44px 0 24px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+
+    .footer h4 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: rgba(249, 248, 245, 0.56);
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 90;
+      background-color: var(--wa);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .wa-float:hover { background-color: var(--wa-hover); transform: translateY(-2px); }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 24px; }
+      .nav-inner { height: 76px; }
+      .brand-name { font-size: 1.34rem; }
+      .hero { padding: 64px 0 80px; }
+      .hero-cta { flex-direction: row; }
+      .hero-cta .btn { width: auto; }
+      .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+      .section { padding: 80px 0; }
+      .section-header { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+      .services-grid, .properties-grid { grid-template-columns: repeat(2, 1fr); }
+      .option-grid, .form-row { grid-template-columns: repeat(2, 1fr); }
+      .triage-widget { padding: 32px; }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+      .wa-float { right: 22px; bottom: 22px; padding: 13px 20px; font-size: 0.86rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: rgba(249, 248, 245, 0.84);
+        transition: color var(--transition);
+      }
+      .nav-links a:hover { color: var(--gold); }
+      .nav-actions { display: flex; align-items: center; }
+      .mobile-toggle { display: none; }
+
+      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 52px; }
+      .services-grid, .properties-grid { grid-template-columns: repeat(3, 1fr); }
+      .triage-grid { grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
+      .faq-layout { grid-template-columns: 0.85fr 1.15fr; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="JK Imóveis e Assessoria">
+        <img src="logo.png" alt="Logo JK Imóveis e Assessoria" />
+        <div class="brand-text">
+          <span class="brand-name">JK Imóveis</span>
+          <span class="brand-sub">e Assessoria</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#assessoria">Serviços &amp; Assessoria</a></li>
+          <li><a href="#imoveis">Imóveis</a></li>
+          <li><a href="#atendimento">Atendimento 24h</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#atendimento" class="btn btn-gold" style="padding:11px 18px; font-size:0.86rem;">
+          Falar com Especialista
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="openMenuBtn" aria-label="Abrir menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer-top">
+        <span class="brand-name">JK Imóveis e Assessoria</span>
+        <button id="closeMenuBtn" aria-label="Fechar menu" style="color:var(--ivory); font-size:1.6rem;">&times;</button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="#assessoria" class="mobile-nav-link">Serviços &amp; Assessoria</a></li>
+        <li><a href="#imoveis" class="mobile-nav-link">Imóveis</a></li>
+        <li><a href="#atendimento" class="mobile-nav-link">Atendimento 24h</a></li>
+        <li><a href="#faq" class="mobile-nav-link">Dúvidas Frequentes</a></li>
+      </ul>
+    </div>
+    <a href="#atendimento" class="btn btn-gold mobile-nav-link" style="width:100%;">
+      Iniciar Atendimento
+    </a>
+  </div>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">VENDE &bull; ALUGA &bull; ADMINISTRA &bull; ASSESSORIA</div>
+          <h1 class="hero-title">
+            Imóveis e <em>assessoria documental</em> completa em um só lugar.
+          </h1>
+          <p class="hero-desc">
+            A <strong>JK Imóveis e Assessoria</strong> vende, aluga e administra o seu patrimônio com segurança jurídica — atuando em financiamento, análise de documentação, usucapião e inventário, com relacionamento online e presencial.
+          </p>
+          <div class="hero-cta">
+            <a href="#atendimento" class="btn btn-gold">Iniciar Atendimento Online 24h</a>
+            <a href="#assessoria" class="btn btn-outline-light">Conhecer Assessoria</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>Venda &amp; Locação</strong>
+              <span>Gestão completa e administração</span>
+            </div>
+            <div class="metric-item">
+              <strong>Documentação</strong>
+              <span>Usucapião, inventário e análise</span>
+            </div>
+            <div class="metric-item">
+              <strong>Online &amp; Presencial</strong>
+              <span>Relacionamento próximo e ágil</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-brand-card">
+            <img src="logo.png" alt="Emblema JK Imóveis e Assessoria" />
+            <h2>JK Imóveis e Assessoria</h2>
+            <p>Negócios imobiliários com respaldo documental e atendimento personalizado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Assessoria -->
+    <section class="section" id="assessoria">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Soluções Completas</span>
+            <h2 class="section-title" style="margin-top:10px;">
+              Do imóvel ideal à <em>regularização documental</em>.
+            </h2>
+          </div>
+          <p>
+            Selecione o serviço que você precisa para iniciar o atendimento já direcionado.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <span class="service-num">01 // NEGÓCIOS</span>
+              <h3>Venda de Imóveis</h3>
+              <p>Intermediação completa para compra e venda de casas, apartamentos e terrenos com avaliação justa e segurança contratual.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Comprar ou Vender Imóvel">Falar sobre Venda &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">02 // GESTÃO</span>
+              <h3>Locação &amp; Administração</h3>
+              <p>Aluguel com análise cadastral rigorosa, elaboração de contrato, vistoria e administração mensal para tranquilidade do proprietário.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Alugar ou Administrar Imóvel">Falar sobre Locação &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">03 // CRÉDITO</span>
+              <h3>Financiamento Imobiliário</h3>
+              <p>Simulação bancária, acompanhamento de aprovação de crédito, uso de FGTS e trâmites junto ao banco até a liberação.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Financiamento Imobiliário">Simular Financiamento &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">04 // SEGURANÇA</span>
+              <h3>Análise de Documentação</h3>
+              <p>Conferência completa de matrícula, certidões, ônus e pendências antes da assinatura para evitar riscos na negociação.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Análise de Documentação">Solicitar Análise &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">05 // REGULARIZAÇÃO</span>
+              <h3>Usucapião</h3>
+              <p>Assessoria especializada em regularização de imóveis por usucapião extrajudicial ou judicial, garantindo o título de propriedade.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Usucapião / Regularização">Consultar Usucapião &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">06 // SUCESSÃO</span>
+              <h3>Inventário &amp; Partilha</h3>
+              <p>Suporte completo em inventários envolvendo bens imóveis, avaliação patrimonial, regularização e posterior venda ou partilha.</p>
+            </div>
+            <a href="#atendimento" class="service-link quick-service" data-service="Inventário e Bens Imóveis">Consultar Inventário &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="section section-alt" id="imoveis">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Vitrine Ilustrativa</span>
+            <h2 class="section-title" style="margin-top:10px;">
+              Oportunidades na <em>JK Imóveis</em>.
+            </h2>
+          </div>
+          <p>
+            Cards demonstrativos para substituição pela carteira real da imobiliária.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar imóveis">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="compra">Compra</button>
+          <button class="filter-btn" data-filter="locacao">Locação</button>
+        </div>
+
+        <div class="properties-grid">
+          <article class="prop-card" data-cat="compra">
+            <div class="prop-cover">
+              <span class="prop-badge">Compra</span>
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#D9A73E" stroke-width="1.5">
+                <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z"/>
+              </svg>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">[PLACEHOLDER: R$ 520.000]</div>
+                <h3 class="prop-title">Casa Residencial Regularizada</h3>
+                <p class="prop-loc">[PLACEHOLDER: Bairro / Cidade - UF]</p>
+              </div>
+              <div class="prop-specs">
+                <span>3 Dorms</span>
+                <span>2 Vagas</span>
+                <span>Aceita Financiamento</span>
+              </div>
+              <a href="#atendimento" class="prop-cta quick-prop" data-prop="Casa Residencial Regularizada (Compra)">Tenho interesse &rarr;</a>
+            </div>
+          </article>
+
+          <article class="prop-card" data-cat="locacao">
+            <div class="prop-cover">
+              <span class="prop-badge">Locação</span>
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#D9A73E" stroke-width="1.5">
+                <rect x="4" y="3" width="16" height="18" rx="1"/>
+                <path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h6"/>
+              </svg>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">[PLACEHOLDER: R$ 2.300/mês]</div>
+                <h3 class="prop-title">Apartamento 2 Dorms</h3>
+                <p class="prop-loc">[PLACEHOLDER: Bairro / Cidade - UF]</p>
+              </div>
+              <div class="prop-specs">
+                <span>2 Dorms</span>
+                <span>1 Vaga</span>
+                <span>Administração JK</span>
+              </div>
+              <a href="#atendimento" class="prop-cta quick-prop" data-prop="Apartamento 2 Dorms (Locação)">Agendar visita &rarr;</a>
+            </div>
+          </article>
+
+          <article class="prop-card" data-cat="compra">
+            <div class="prop-cover">
+              <span class="prop-badge">Compra / Terreno</span>
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#D9A73E" stroke-width="1.5">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+              </svg>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">[PLACEHOLDER: R$ 310.000]</div>
+                <h3 class="prop-title">Terreno com Documentação OK</h3>
+                <p class="prop-loc">[PLACEHOLDER: Bairro / Cidade - UF]</p>
+              </div>
+              <div class="prop-specs">
+                <span>250 m²</span>
+                <span>Escriturado</span>
+                <span>Pronto para construir</span>
+              </div>
+              <a href="#atendimento" class="prop-cta quick-prop" data-prop="Terreno com Documentação OK">Solicitar detalhes &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24/7 Interactive Triage -->
+    <section class="section" id="atendimento">
+      <div class="container triage-grid">
+        <div>
+          <span class="eyebrow">Relacionamento Online &amp; Presencial</span>
+          <h2 class="section-title" style="margin:10px 0 16px;">
+            Inicie seu atendimento em <em>2 passos rápidos</em>.
+          </h2>
+          <p style="color:var(--ink-muted);">
+            Escolha se deseja comprar, alugar, administrar seu imóvel ou resolver documentação (financiamento, usucapião, inventário) e envie direto ao WhatsApp.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <small>WhatsApp / Atendimento</small>
+              <a href="tel:+5500000000000">[PLACEHOLDER: (00) 00000-0000]</a>
+            </div>
+            <div class="info-card">
+              <small>Escritório &amp; Registro</small>
+              <p>[PLACEHOLDER: Endereço completo] &bull; [PLACEHOLDER: CRECI 00000-J]</p>
+            </div>
+            <div class="info-card">
+              <small>Formato</small>
+              <p>Atendimento Online (todo o processo digital) e Presencial</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="triage-widget">
+          <div class="triage-progress">
+            <span class="triage-step-label" id="triageStepLabel">ETAPA 1 DE 2 &bull; SERVIÇO</span>
+            <div class="triage-dots">
+              <span class="triage-dot active" data-dot="1"></span>
+              <span class="triage-dot" data-dot="2"></span>
+            </div>
+          </div>
+
+          <div class="triage-panel active" data-step="1">
+            <h3 class="triage-q">O que você precisa resolver hoje?</h3>
+            <div class="option-grid" id="serviceOptions">
+              <button type="button" class="option-btn selected" data-val="Comprar ou Vender Imóvel">Comprar ou Vender Imóvel</button>
+              <button type="button" class="option-btn" data-val="Alugar ou Administrar Imóvel">Alugar ou Administrar Imóvel</button>
+              <button type="button" class="option-btn" data-val="Financiamento Imobiliário">Financiamento Imobiliário</button>
+              <button type="button" class="option-btn" data-val="Análise de Documentação">Análise de Documentação</button>
+              <button type="button" class="option-btn" data-val="Usucapião / Regularização">Usucapião / Regularização</button>
+              <button type="button" class="option-btn" data-val="Inventário e Bens Imóveis">Inventário e Bens Imóveis</button>
+            </div>
+            <div class="form-group">
+              <label for="modalidade">Preferência de relacionamento:</label>
+              <select id="modalidade">
+                <option value="Atendimento Online (WhatsApp / Vídeo)">Atendimento Online (WhatsApp / Vídeo)</option>
+                <option value="Atendimento Presencial">Atendimento Presencial</option>
+              </select>
+            </div>
+            <div class="triage-nav">
+              <span></span>
+              <button type="button" class="btn btn-obsidian" id="nextTo2">Continuar &rarr;</button>
+            </div>
+          </div>
+
+          <div class="triage-panel" data-step="2">
+            <h3 class="triage-q">Seus dados para envio imediato:</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tNome">Seu nome</label>
+                <input type="text" id="tNome" placeholder="Nome completo" required />
+              </div>
+              <div class="form-group">
+                <label for="tFone">Seu WhatsApp</label>
+                <input type="tel" id="tFone" placeholder="(00) 00000-0000" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="tDetalhes">Detalhes da sua necessidade</label>
+              <textarea id="tDetalhes" rows="3" placeholder="Ex.: Preciso regularizar um imóvel / Quero colocar meu apartamento para administrar..."></textarea>
+            </div>
+            <div class="triage-nav">
+              <button type="button" class="btn" style="color:var(--ink-muted); padding-left:0;" id="backTo1">&larr; Voltar</button>
+              <button type="button" class="btn btn-wa" id="sendTriageBtn">Enviar no WhatsApp &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-layout">
+        <div>
+          <span class="eyebrow">Dúvidas Frequentes</span>
+          <h2 class="section-title" style="margin:10px 0 14px;">
+            Perguntas sobre <em>locação, financiamento e documentos</em>.
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-trigger" aria-expanded="true">
+              <span>Como funciona a administração de imóveis para proprietários?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Cuidamos da divulgação, análise cadastral do inquilino, contrato, vistoria e repasse mensal, evitando dor de cabeça para o proprietário.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Posso fazer análise de documentação antes de fechar compra?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Sim. Verificamos matrícula, certidões dos vendedores e situação do imóvel para garantir segurança total antes de qualquer pagamento ou sinal.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Vocês atendem casos de usucapião e inventário de forma online?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Sim. Oferecemos relacionamento online e presencial, facilitando o envio de documentos e o acompanhamento de cada etapa.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">JK Imóveis e Assessoria</div>
+          <p style="font-size:0.9rem; max-width:40ch;">
+            Venda, locação e administração de imóveis. Financiamento, análise de documentação, usucapião e inventário.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#assessoria">Serviços &amp; Assessoria</a></li>
+            <li><a href="#imoveis">Imóveis</a></li>
+            <li><a href="#atendimento">Atendimento 24h</a></li>
+            <li><a href="#faq">Dúvidas Frequentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Registro &amp; Contato</h4>
+          <ul>
+            <li>[PLACEHOLDER: CRECI 00000-J]</li>
+            <li>[PLACEHOLDER: (00) 00000-0000]</li>
+            <li>[PLACEHOLDER: Endereço completo]</li>
+            <li>[PLACEHOLDER: @jkimoveis]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> JK Imóveis e Assessoria. Todos os direitos reservados.</span>
+        <span>Relacionamento online e presencial</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="#atendimento" class="wa-float" aria-label="Falar no WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.51-8.41zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.91-9.92 9.91z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const drawer = document.getElementById('mobileDrawer');
+      const openBtn = document.getElementById('openMenuBtn');
+      const closeBtn = document.getElementById('closeMenuBtn');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      mobileLinks.forEach((l) => l.addEventListener('click', () => setDrawer(false)));
+
+      // Property Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const propCards = document.querySelectorAll('.prop-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          propCards.forEach((c) => {
+            const cats = c.getAttribute('data-cat') || '';
+            c.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+          });
+        });
+      });
+
+      // FAQ
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          faqItems.forEach((el) => {
+            el.classList.remove('open');
+            el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // 2-Step Triage
+      const WHATSAPP_NUMBER = '5500000000000'; // Substituir pelo número real com DDI + DDD
+      let selectedService = 'Comprar ou Vender Imóvel';
+
+      const serviceBtns = document.querySelectorAll('#serviceOptions .option-btn');
+      serviceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          serviceBtns.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedService = btn.getAttribute('data-val');
+        });
+      });
+
+      const panels = document.querySelectorAll('.triage-panel');
+      const dots = document.querySelectorAll('.triage-dot');
+      const stepLabel = document.getElementById('triageStepLabel');
+
+      function goToStep(step) {
+        panels.forEach((p) => p.classList.toggle('active', Number(p.getAttribute('data-step')) === step));
+        dots.forEach((d) => d.classList.toggle('active', Number(d.getAttribute('data-dot')) <= step));
+        stepLabel.textContent = step === 1 ? 'ETAPA 1 DE 2 • SERVIÇO' : 'ETAPA 2 DE 2 • ENVIO NO WHATSAPP';
+      }
+
+      document.getElementById('nextTo2').addEventListener('click', () => goToStep(2));
+      document.getElementById('backTo1').addEventListener('click', () => goToStep(1));
+
+      document.querySelectorAll('.quick-service').forEach((link) => {
+        link.addEventListener('click', () => {
+          const svc = link.getAttribute('data-service');
+          selectedService = svc;
+          serviceBtns.forEach((b) => b.classList.toggle('selected', b.getAttribute('data-val') === svc));
+          goToStep(2);
+        });
+      });
+
+      document.querySelectorAll('.quick-prop').forEach((link) => {
+        link.addEventListener('click', () => {
+          const prop = link.getAttribute('data-prop');
+          document.getElementById('tDetalhes').value = `Tenho interesse em: ${prop}`;
+          goToStep(2);
+        });
+      });
+
+      document.getElementById('sendTriageBtn').addEventListener('click', () => {
+        const nome = document.getElementById('tNome').value.trim();
+        const fone = document.getElementById('tFone').value.trim();
+        const modalidade = document.getElementById('modalidade').value;
+        const detalhes = document.getElementById('tDetalhes').value.trim() || 'Gostaria de atendimento.';
+
+        if (!nome || !fone) {
+          alert('Por favor, informe seu nome e WhatsApp.');
+          return;
+        }
+
+        const msg =
+          `Olá JK Imóveis e Assessoria, vim pelo site.%0A%0A` +
+          `*Nome:* ${encodeURIComponent(nome)}%0A` +
+          `*WhatsApp:* ${encodeURIComponent(fone)}%0A` +
+          `*Serviço:* ${encodeURIComponent(selectedService)}%0A` +
+          `*Relacionamento:* ${encodeURIComponent(modalidade)}%0A` +
+          `*Detalhes:* ${encodeURIComponent(detalhes)}`;
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener');
+      });
+    })();
+  </script>
+</body>
+</html>
